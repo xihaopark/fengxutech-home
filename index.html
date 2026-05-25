@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>蜂序科技 | 蜂序客服</title>
+    <meta
+      name="description"
+      content="蜂序客服是一套面向中国大陆电商商家的 AI 客服工作台，支持拼多多、抖店飞鸽的本地托管、知识库管理与人工接管提醒。"
+    />
+    <style>
+      :root {
+        --bg: #f7f8f5;
+        --ink: #14201d;
+        --muted: #5d6a65;
+        --line: #dfe5dd;
+        --brand: #167a55;
+        --brand-dark: #0f513b;
+        --warm: #f0b429;
+        --panel: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .wrap {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      header {
+        border-bottom: 1px solid var(--line);
+        background: rgba(247, 248, 245, 0.92);
+        position: sticky;
+        top: 0;
+        backdrop-filter: blur(14px);
+        z-index: 2;
+      }
+
+      .nav {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+
+      .mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: var(--brand);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+      }
+
+      .navlinks {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .hero {
+        padding: 72px 0 52px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 42px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--brand-dark);
+        background: #e7f4ec;
+        border: 1px solid #c9e6d5;
+        padding: 7px 10px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      h1 {
+        margin: 18px 0 16px;
+        font-size: clamp(42px, 7vw, 76px);
+        line-height: 0.98;
+        letter-spacing: 0;
+      }
+
+      .lead {
+        margin: 0;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.75;
+        max-width: 620px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 18px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        font-weight: 700;
+        background: #fff;
+      }
+
+      .btn.primary {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: #fff;
+      }
+
+      .screen {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        border-radius: 8px;
+        box-shadow: 0 22px 70px rgba(20, 32, 29, 0.12);
+        overflow: hidden;
+      }
+
+      .screen-top {
+        height: 44px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 0 14px;
+        background: #13251f;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #f87171;
+      }
+
+      .dot:nth-child(2) {
+        background: #fbbf24;
+      }
+
+      .dot:nth-child(3) {
+        background: #34d399;
+      }
+
+      .screen-body {
+        padding: 18px;
+      }
+
+      .tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .tab {
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: 700;
+        background: #f8faf8;
+      }
+
+      .tab.active {
+        border-color: #90d3ac;
+        color: var(--brand-dark);
+        background: #eaf7ef;
+      }
+
+      .conversation {
+        display: grid;
+        gap: 10px;
+      }
+
+      .bubble {
+        width: fit-content;
+        max-width: 86%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: #edf1ee;
+        color: #24332f;
+        line-height: 1.45;
+        font-size: 14px;
+      }
+
+      .bubble.ai {
+        margin-left: auto;
+        background: var(--brand);
+        color: #fff;
+      }
+
+      .alert {
+        margin-top: 14px;
+        padding: 12px;
+        border: 1px solid #f5d37a;
+        background: #fff8e1;
+        border-radius: 8px;
+        color: #6f4b00;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      section {
+        padding: 42px 0;
+      }
+
+      .section-title {
+        font-size: 30px;
+        line-height: 1.2;
+        margin: 0 0 10px;
+      }
+
+      .section-sub {
+        margin: 0 0 22px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 18px;
+        min-height: 160px;
+      }
+
+      .card strong {
+        display: block;
+        font-size: 17px;
+        margin-bottom: 10px;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .band {
+        background: #13251f;
+        color: #fff;
+        padding: 44px 0;
+        margin-top: 34px;
+      }
+
+      .band .wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .band p {
+        color: #c8d4cf;
+        margin: 8px 0 0;
+        line-height: 1.6;
+      }
+
+      footer {
+        padding: 26px 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      @media (max-width: 860px) {
+        .hero {
+          padding-top: 44px;
+        }
+
+        .hero-grid,
+        .cards,
+        .band .wrap {
+          grid-template-columns: 1fr;
+          display: grid;
+        }
+
+        .navlinks {
+          display: none;
+        }
+
+        h1 {
+          font-size: 44px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#">
+          <span class="mark">蜂</span>
+          <span>蜂序科技</span>
+        </a>
+        <nav class="navlinks" aria-label="主导航">
+          <a href="#product">产品</a>
+          <a href="#workflow">流程</a>
+          <a href="#contact">联系</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="eyebrow">面向电商商家的 AI 客服工作台</span>
+            <h1>蜂序客服</h1>
+            <p class="lead">
+              让拼多多、抖店飞鸽客服页面进入一个本地工作台。AI 负责常见咨询、知识库问答与多轮回复，
+              需要人工处理时及时提醒操作员接管。
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="#contact">预约产品演示</a>
+              <a class="btn" href="#workflow">了解交付方式</a>
+            </div>
+          </div>
+
+          <div class="screen" aria-label="蜂序客服工作台示意">
+            <div class="screen-top">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+            <div class="screen-body">
+              <div class="tabs">
+                <div class="tab active">拼多多</div>
+                <div class="tab">抖店飞鸽</div>
+                <div class="tab">知识库</div>
+              </div>
+              <div class="conversation">
+                <div class="bubble">这个角阀洗衣机能用吗？</div>
+                <div class="bubble ai">亲亲，可以先看接口规格。我帮您核对适配型号。</div>
+                <div class="bubble">我发了图片，你帮我看下。</div>
+              </div>
+              <div class="alert">客户发送图片，需要人工接管</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="product">
+        <div class="wrap">
+          <h2 class="section-title">把客服托管做成可交付的本地客户端</h2>
+          <p class="section-sub">
+            客户只需要下载客户端、输入绑定码、登录店铺页面，即可开始托管。服务端统一负责知识库、策略和 AI 回复。
+          </p>
+          <div class="cards">
+            <article class="card">
+              <strong>多平台工作台</strong>
+              <p>拼多多与抖店飞鸽分平台管理，按客户授权点亮平台标签，支持人工接管与暂停托管。</p>
+            </article>
+            <article class="card">
+              <strong>云端知识库</strong>
+              <p>客户可在客户端上传文档、维护 QA、设置适用平台，AI 回复统一使用云端知识。</p>
+            </article>
+            <article class="card">
+              <strong>安全边界</strong>
+              <p>订单操作、图片消息、低置信度问题和人工关键词会提醒操作员，避免 AI 越权处理。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="workflow">
+        <div class="wrap">
+          <h2 class="section-title">交付流程</h2>
+          <p class="section-sub">下载客户端 → 输入绑定码 → 登录店铺 → 导入知识库 → 开始托管。</p>
+          <div class="cards">
+            <article class="card">
+              <strong>1. 绑定客户</strong>
+              <p>运营后台为客户生成绑定码，按购买的平台和坐席配置授权。</p>
+            </article>
+            <article class="card">
+              <strong>2. 配置知识</strong>
+              <p>商品资料、售后规则、常见问答上传到云端，支持共享与分平台适用。</p>
+            </article>
+            <article class="card">
+              <strong>3. 托管运行</strong>
+              <p>客户端在店铺电脑运行，AI 与人工操作员共同处理买家咨询。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="band" id="contact">
+        <div class="wrap">
+          <div>
+            <h2 class="section-title">准备接入蜂序客服？</h2>
+            <p>请联系蜂序科技项目对接人，获取演示、绑定码和客户端安装包。</p>
+          </div>
+          <a class="btn primary" href="mailto:hello@fengxutech.it.com">联系蜂序科技</a>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">© 2026 蜂序科技 · Fengxu Tech</div>
+    </footer>
+  </body>
+</html>
